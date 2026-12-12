@@ -1,0 +1,444 @@
+{
+  "info": {
+    "name": "Sistem Venue Olahraga - RESTful API",
+    "description": "Koleksi endpoint RESTful API untuk seluruh modul (Area & Lapangan, Pemesanan Rental Alat, Pelanggan & Member, Instruktur & Coach).",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "base_url",
+      "value": "http://127.0.0.1:8000/api",
+      "type": "string"
+    }
+  ],
+  "item": [
+    {
+      "name": "Ringkasan Sistem",
+      "item": [
+        {
+          "name": "GET Ringkasan Data Sistem",
+          "request": {
+            "method": "GET",
+            "header": [
+              { "key": "Accept", "value": "application/json" }
+            ],
+            "url": "{{base_url}}/ringkasan"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Modul A - Area & Lapangan",
+      "item": [
+        {
+          "name": "GET Semua Area",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Accept", "value": "application/json" }],
+            "url": "{{base_url}}/areas"
+          }
+        },
+        {
+          "name": "GET Filter Area (cari & tipe)",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Accept", "value": "application/json" }],
+            "url": "{{base_url}}/areas?cari=Hall&tipe=indoor"
+          }
+        },
+        {
+          "name": "GET Detail Area",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Accept", "value": "application/json" }],
+            "url": "{{base_url}}/areas/1"
+          }
+        },
+        {
+          "name": "GET Lapangan dalam Area",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Accept", "value": "application/json" }],
+            "url": "{{base_url}}/areas/1/lapangans"
+          }
+        },
+        {
+          "name": "POST Tambah Area",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Accept", "value": "application/json" },
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nama_area\": \"Gedung Serbaguna Barat\",\n  \"tipe\": \"indoor\",\n  \"deskripsi\": \"Area indoor khusus badminton dan basket\"\n}"
+            },
+            "url": "{{base_url}}/areas"
+          }
+        },
+        {
+          "name": "PUT Update Area",
+          "request": {
+            "method": "PUT",
+            "header": [
+              { "key": "Accept", "value": "application/json" },
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nama_area\": \"Gedung Serbaguna Timur\",\n  \"tipe\": \"outdoor\",\n  \"deskripsi\": \"Area lapangan terbuka\"\n}"
+            },
+            "url": "{{base_url}}/areas/1"
+          }
+        },
+        {
+          "name": "PATCH Update Sebagian Area",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              { "key": "Accept", "value": "application/json" },
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"deskripsi\": \"Deskripsi diperbarui via PATCH\"\n}"
+            },
+            "url": "{{base_url}}/areas/1"
+          }
+        },
+        {
+          "name": "DELETE Hapus Area",
+          "request": {
+            "method": "DELETE",
+            "header": [{ "key": "Accept", "value": "application/json" }],
+            "url": "{{base_url}}/areas/1"
+          }
+        },
+        {
+          "name": "GET Semua Lapangan",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Accept", "value": "application/json" }],
+            "url": "{{base_url}}/lapangans"
+          }
+        },
+        {
+          "name": "GET Filter Lapangan",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Accept", "value": "application/json" }],
+            "url": "{{base_url}}/lapangans?cari=Futsal&status_fisik=baik"
+          }
+        },
+        {
+          "name": "GET Detail Lapangan",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Accept", "value": "application/json" }],
+            "url": "{{base_url}}/lapangans/1"
+          }
+        },
+        {
+          "name": "POST Tambah Lapangan",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Accept", "value": "application/json" },
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"area_id\": 1,\n  \"kode\": \"LAP-A01\",\n  \"nama_lapangan\": \"Lapangan Futsal Utama\",\n  \"cabang_olahraga\": \"Futsal\",\n  \"jenis_permukaan\": \"rumput_sintetis\",\n  \"panjang\": 25,\n  \"lebar\": 15,\n  \"status_fisik\": \"baik\",\n  \"keterangan\": \"Rumput sintetis standar nasional\"\n}"
+            },
+            "url": "{{base_url}}/lapangans"
+          }
+        },
+        {
+          "name": "PUT Update Lapangan",
+          "request": {
+            "method": "PUT",
+            "header": [
+              { "key": "Accept", "value": "application/json" },
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"area_id\": 1,\n  \"kode\": \"LAP-A01\",\n  \"nama_lapangan\": \"Lapangan Futsal Utama (Renovasi)\",\n  \"cabang_olahraga\": \"Futsal\",\n  \"jenis_permukaan\": \"vinyl\",\n  \"panjang\": 26,\n  \"lebar\": 16,\n  \"status_fisik\": \"baik\",\n  \"keterangan\": \"Lantai vinyl baru\"\n}"
+            },
+            "url": "{{base_url}}/lapangans/1"
+          }
+        },
+        {
+          "name": "PATCH Update Sebagian Lapangan",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              { "key": "Accept", "value": "application/json" },
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"status_fisik\": \"perlu_perbaikan\"\n}"
+            },
+            "url": "{{base_url}}/lapangans/1"
+          }
+        },
+        {
+          "name": "DELETE Hapus Lapangan",
+          "request": {
+            "method": "DELETE",
+            "header": [{ "key": "Accept", "value": "application/json" }],
+            "url": "{{base_url}}/lapangans/1"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Modul B - Pemesanan Rental Alat",
+      "item": [
+        {
+          "name": "GET Semua Pemesanan",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Accept", "value": "application/json" }],
+            "url": "{{base_url}}/pemesanans"
+          }
+        },
+        {
+          "name": "GET Filter Pemesanan",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Accept", "value": "application/json" }],
+            "url": "{{base_url}}/pemesanans?cari=Budi&tanggal=2026-12-15"
+          }
+        },
+        {
+          "name": "GET Detail Pemesanan",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Accept", "value": "application/json" }],
+            "url": "{{base_url}}/pemesanans/1"
+          }
+        },
+        {
+          "name": "POST Tambah Pemesanan",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Accept", "value": "application/json" },
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nama\": \"Budi Santoso\",\n  \"tanggal\": \"2026-12-15\",\n  \"jam\": \"10:00\",\n  \"raket\": 2,\n  \"sepatu\": 1,\n  \"bola\": 1\n}"
+            },
+            "url": "{{base_url}}/pemesanans"
+          }
+        },
+        {
+          "name": "PUT Update Pemesanan",
+          "request": {
+            "method": "PUT",
+            "header": [
+              { "key": "Accept", "value": "application/json" },
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nama\": \"Budi Santoso\",\n  \"tanggal\": \"2026-12-16\",\n  \"jam\": \"14:00\",\n  \"raket\": 3,\n  \"sepatu\": 2,\n  \"bola\": 0\n}"
+            },
+            "url": "{{base_url}}/pemesanans/1"
+          }
+        },
+        {
+          "name": "PATCH Update Sebagian Pemesanan",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              { "key": "Accept", "value": "application/json" },
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"bola\": 3\n}"
+            },
+            "url": "{{base_url}}/pemesanans/1"
+          }
+        },
+        {
+          "name": "DELETE Hapus Pemesanan",
+          "request": {
+            "method": "DELETE",
+            "header": [{ "key": "Accept", "value": "application/json" }],
+            "url": "{{base_url}}/pemesanans/1"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Modul C - Pelanggan & Member",
+      "item": [
+        {
+          "name": "GET Semua Pelanggan",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Accept", "value": "application/json" }],
+            "url": "{{base_url}}/pelanggans"
+          }
+        },
+        {
+          "name": "GET Filter Pelanggan",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Accept", "value": "application/json" }],
+            "url": "{{base_url}}/pelanggans?cari=Citra&level=vip&status=aktif"
+          }
+        },
+        {
+          "name": "GET Detail Pelanggan",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Accept", "value": "application/json" }],
+            "url": "{{base_url}}/pelanggans/1"
+          }
+        },
+        {
+          "name": "POST Tambah Pelanggan",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Accept", "value": "application/json" },
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nama\": \"Citra Dewi\",\n  \"email\": \"citra@mail.test\",\n  \"no_hp\": \"082222222222\",\n  \"alamat\": \"Jl. Telekomunikasi No. 1\",\n  \"tanggal_lahir\": \"2002-05-10\",\n  \"jenis_kelamin\": \"perempuan\",\n  \"level_member\": \"vip\",\n  \"status\": \"aktif\"\n}"
+            },
+            "url": "{{base_url}}/pelanggans"
+          }
+        },
+        {
+          "name": "PUT Update Pelanggan",
+          "request": {
+            "method": "PUT",
+            "header": [
+              { "key": "Accept", "value": "application/json" },
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nama\": \"Citra Dewi Kusuma\",\n  \"email\": \"citra@mail.test\",\n  \"no_hp\": \"082222222299\",\n  \"alamat\": \"Jl. Buah Batu No. 10\",\n  \"tanggal_lahir\": \"2002-05-10\",\n  \"jenis_kelamin\": \"perempuan\",\n  \"level_member\": \"gold\",\n  \"status\": \"aktif\"\n}"
+            },
+            "url": "{{base_url}}/pelanggans/1"
+          }
+        },
+        {
+          "name": "PATCH Update Sebagian Pelanggan",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              { "key": "Accept", "value": "application/json" },
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"status\": \"nonaktif\"\n}"
+            },
+            "url": "{{base_url}}/pelanggans/1"
+          }
+        },
+        {
+          "name": "DELETE Hapus Pelanggan",
+          "request": {
+            "method": "DELETE",
+            "header": [{ "key": "Accept", "value": "application/json" }],
+            "url": "{{base_url}}/pelanggans/1"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Modul D - Instruktur & Coach",
+      "item": [
+        {
+          "name": "GET Semua Instruktur",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Accept", "value": "application/json" }],
+            "url": "{{base_url}}/instrukturs"
+          }
+        },
+        {
+          "name": "GET Filter Instruktur",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Accept", "value": "application/json" }],
+            "url": "{{base_url}}/instrukturs?cari=Andi&cabang=Badminton&status=Aktif"
+          }
+        },
+        {
+          "name": "GET Detail Instruktur",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Accept", "value": "application/json" }],
+            "url": "{{base_url}}/instrukturs/1"
+          }
+        },
+        {
+          "name": "POST Tambah Instruktur",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Accept", "value": "application/json" },
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nama\": \"Coach Andi Wijaya\",\n  \"nomor_lisensi\": \"LIC-2026-001\",\n  \"level_sertifikasi\": \"Nasional\",\n  \"cabang\": [\"Badminton\", \"Tenis\"],\n  \"telepon\": \"081234567890\",\n  \"tarif\": 150000,\n  \"status\": \"Aktif\",\n  \"tanggal_gabung\": \"2026-11-01\",\n  \"catatan\": \"Pelatih kepala badminton\"\n}"
+            },
+            "url": "{{base_url}}/instrukturs"
+          }
+        },
+        {
+          "name": "PUT Update Instruktur",
+          "request": {
+            "method": "PUT",
+            "header": [
+              { "key": "Accept", "value": "application/json" },
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nama\": \"Coach Andi Wijaya\",\n  \"nomor_lisensi\": \"LIC-2026-001\",\n  \"level_sertifikasi\": \"Internasional\",\n  \"cabang\": [\"Badminton\"],\n  \"telepon\": \"081234567899\",\n  \"tarif\": 250000,\n  \"status\": \"Aktif\",\n  \"tanggal_gabung\": \"2026-11-01\",\n  \"catatan\": \"Upgrade sertifikasi internasional\"\n}"
+            },
+            "url": "{{base_url}}/instrukturs/1"
+          }
+        },
+        {
+          "name": "PATCH Update Sebagian Instruktur",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              { "key": "Accept", "value": "application/json" },
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"tarif\": 300000,\n  \"status\": \"Nonaktif\"\n}"
+            },
+            "url": "{{base_url}}/instrukturs/1"
+          }
+        },
+        {
+          "name": "DELETE Hapus Instruktur",
+          "request": {
+            "method": "DELETE",
+            "header": [{ "key": "Accept", "value": "application/json" }],
+            "url": "{{base_url}}/instrukturs/1"
+          }
+        }
+      ]
+    }
+  ]
+}
