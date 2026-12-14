@@ -5,18 +5,18 @@
 <header class="app-navbar">
   <div class="nav-container">
     <div class="nav-left">
-      <a href="{{ route('instruktur.index') }}" class="nav-brand">
+      <a href="{{ route('dashboard') }}" class="nav-brand">
         <span class="brand-icon">
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
         </span>
         <span>Sistem<strong>Venue</strong></span>
       </a>
       <nav class="nav-links">
-        {{-- Saat digabung: tambahkan link Dashboard / Data Pelanggan milik teman di sini --}}
+        <a href="{{ route('dashboard') }}" class="nav-link">Dashboard</a>
+        <a href="{{ route('lapangan.index') }}" class="nav-link">Data Lapangan</a>
+        <a href="{{ route('pelanggan.index') }}" class="nav-link">Data Pelanggan</a>
         <a href="{{ route('instruktur.index') }}" class="nav-link {{ $active === 'index' ? 'active' : '' }}">Data Instruktur</a>
-        @if ($u->role === 'admin')
-          <a href="{{ route('instruktur.create') }}" class="nav-link {{ $active === 'create' ? 'active' : '' }}">Tambah Instruktur</a>
-        @endif
+        <a href="{{ route('pemesanan.index') }}" class="nav-link">Data Pemesanan</a>
       </nav>
     </div>
 

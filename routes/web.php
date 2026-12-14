@@ -1,25 +1,63 @@
+
 <?php
 
-namespace Database\Seeders;
+use App\Http\Controllers\AuthController;
+use App\Http\Controllers\InstrukturController;
+use App\Http\Controllers\LapanganController;
+use App\Http\Controllers\PelangganController;
+use App\Http\Controllers\PemesananController;
+use App\Models\Area;
+use App\Models\Lapangan;
+use App\Models\Pemesanan;
+use Illuminate\Support\Facades\Route;
 
-use App\Models\Pelanggan;
-use App\Models\User;
-use Illuminate\Database\Seeder;
-use Illuminate\Support\Facades\DB;
-use Illuminate\Support\Facades\Hash;
+Route::middleware('guest')->group(function () {
+    Route::get('/login', [AuthController::class, 'showLoginForm'])->name('login');
+    Route::post('/login', [AuthController::class, 'login'])->name('login.proses');
 
-Route::get('/', fn () => redirect()->route('instruktur.index'));
+    Route::get('/register', [AuthController::class, 'showRegisterForm'])->name('register');
+    Route::post('/register', [AuthController::class, 'register'])->name('register.proses');
+});
 
-Route::get('/login', [AuthController::class, 'showLogin'])->name('login')->middleware('guest');
-Route::post('/login', [AuthController::class, 'login'])->name('login.post')->middleware('guest');
+Route::middleware('auth')->group(function () {
+    Route::post('/logout', [AuthController::class, 'logout'])->name('logout');
 
-Route::get('/register', [AuthController::class, 'showRegister'])->name('register')->middleware('guest');
-Route::post('/register', [AuthController::class, 'register'])->name('register.post')->middleware(['guest', 'throttle:5,1']);
+    Route::get('/', fn () => redirect()->route('dashboard'));
 
-Route::post('/logout', [AuthController::class, 'logout'])->name('logout')->middleware('auth');
+    Route::get('/dashboard', function () {
+        $totalLapangan = Lapangan::count();
+        $lapanganBaik = Lapangan::where('status_fisik', 'baik')->count();
+        $lapanganPerbaikan = Lapangan::whereIn('status_fisik', ['perlu_perbaikan', 'rusak'])->count();
+        $totalArea = Area::count();
+        $areas = Area::withCount('lapangans')->get();
+        $lapangansTerbaru = Lapangan::with('area')->latest('id')->take(5)->get();
 
-Route::middleware(['auth'])->group(function () {
+        return view('dashboard', compact(
+            'totalLapangan',
+            'lapanganBaik',
+            'lapanganPerbaikan',
+            'totalArea',
+            'areas',
+            'lapangansTerbaru'
+        ));
+    })->name('dashboard');
+
+    Route::resource('lapangan', LapanganController::class);
+    Route::resource('pelanggan', PelangganController::class)->except('show');
+
     Route::get('/instruktur', [InstrukturController::class, 'index'])->name('instruktur.index');
+
+    Route::prefix('pemesanan-user')
+        ->name('pemesanan.')
+        ->controller(PemesananController::class)
+        ->group(function () {
+            Route::get('/data', 'index')->can('viewAny', Pemesanan::class)->name('index');
+            Route::get('/', 'create')->can('create', Pemesanan::class)->name('create');
+            Route::post('/', 'store')->can('create', Pemesanan::class)->name('store');
+            Route::get('/{pemesanan}/edit', 'edit')->can('update', 'pemesanan')->name('edit');
+            Route::put('/{pemesanan}', 'update')->can('update', 'pemesanan')->name('update');
+            Route::delete('/{pemesanan}', 'destroy')->can('delete', 'pemesanan')->name('destroy');
+        });
 });
 
 Route::middleware(['auth', 'role:admin'])->group(function () {
@@ -29,4 +67,3 @@ Route::middleware(['auth', 'role:admin'])->group(function () {
     Route::put('/instruktur/{instruktur}', [InstrukturController::class, 'update'])->name('instruktur.update');
     Route::delete('/instruktur/{instruktur}', [InstrukturController::class, 'destroy'])->name('instruktur.destroy');
 });
-
