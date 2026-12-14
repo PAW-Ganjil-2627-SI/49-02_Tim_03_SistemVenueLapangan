@@ -1,6 +1,12 @@
 <?php
 
-use Illuminate\Support\Facades\Route;
+namespace Database\Seeders;
+
+use App\Models\Pelanggan;
+use App\Models\User;
+use Illuminate\Database\Seeder;
+use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Hash;
 
 Route::get('/', fn () => redirect()->route('instruktur.index'));
 
