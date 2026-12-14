@@ -1,3 +1,4 @@
+
 <?php
 
 use App\Http\Controllers\AuthController;
@@ -22,6 +23,7 @@ Route::middleware('auth')->group(function () {
     Route::post('/logout', [AuthController::class, 'logout'])->name('logout');
 
     Route::get('/', fn () => redirect()->route('dashboard'));
+
     Route::get('/dashboard', function () {
         $totalLapangan = Lapangan::count();
         $lapanganBaik = Lapangan::where('status_fisik', 'baik')->count();

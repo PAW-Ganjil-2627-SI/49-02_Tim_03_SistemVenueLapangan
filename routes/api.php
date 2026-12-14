@@ -1,3 +1,4 @@
+
 <?php
 
 use App\Http\Controllers\Api\AreaApiController;
@@ -16,11 +17,11 @@ Route::get('/ringkasan', function () {
     return response()->json([
         'success' => true,
         'message' => 'Ringkasan data sistem venue berhasil diambil.',
-        'data'    => [
-            'areas'       => Area::count(),
-            'lapangans'   => Lapangan::count(),
-            'pemesanans'  => Pemesanan::count(),
-            'pelanggans'  => Pelanggan::count(),
+        'data' => [
+            'areas' => Area::count(),
+            'lapangans' => Lapangan::count(),
+            'pemesanans' => Pemesanan::count(),
+            'pelanggans' => Pelanggan::count(),
             'instrukturs' => Instruktur::count(),
         ],
     ], 200);
